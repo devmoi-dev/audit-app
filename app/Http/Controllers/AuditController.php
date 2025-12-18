@@ -54,17 +54,31 @@ class AuditController extends Controller
      */
     public function show(Audit $audit)
     {
-        $audit->load(['auditItems', 'auditFindings']);
+        $audit->load(['auditItems', 'auditFindings', 'languageEntries', 'procedureEntries']);
+
+        // Data & Information types
         $itemTypes = \App\Models\AuditItem::getItemTypes();
+
+        // Language Audit data
+        $languageCategories = \App\Models\LanguageAuditEntry::getCategories();
+        $languageStatuses = \App\Models\LanguageAuditEntry::getStatuses();
+
+        // Procedure Audit data
+        $procedureCategories = \App\Models\ProcedureAuditEntry::getCategories();
+        $procedureStatuses = \App\Models\ProcedureAuditEntry::getStatuses();
+
+        // Legacy data (for backward compatibility)
         $findingStatuses = \App\Models\AuditFinding::getStatuses();
-        $languageCategories = \App\Models\AuditFinding::getLanguageCategories();
         $proceduralCategories = \App\Models\AuditFinding::getProceduralCategories();
 
         return view('audits.show', compact(
             'audit',
             'itemTypes',
-            'findingStatuses',
             'languageCategories',
+            'languageStatuses',
+            'procedureCategories',
+            'procedureStatuses',
+            'findingStatuses',
             'proceduralCategories'
         ));
     }

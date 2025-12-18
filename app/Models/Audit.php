@@ -45,6 +45,16 @@ class Audit extends Model
         return $this->hasMany(AuditFinding::class);
     }
 
+    public function languageEntries(): HasMany
+    {
+        return $this->hasMany(LanguageAuditEntry::class);
+    }
+
+    public function procedureEntries(): HasMany
+    {
+        return $this->hasMany(ProcedureAuditEntry::class);
+    }
+
     public static function getAuditTypes(): array
     {
         return self::AUDIT_TYPES;
